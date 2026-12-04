@@ -1,35 +1,8 @@
-# Zinit
-ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-if [ ! -d "$ZINIT_HOME" ]; then
-  print -P "%F{cyan}Installing zinit...%f"
-  mkdir -p "$(dirname $ZINIT_HOME)"
-  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
-fi
-source "${ZINIT_HOME}/zinit.zsh"
+# ~/.zshrc
+eval "$(starship init zsh)"
 
-# Completions
-autoload -U compinit && compinit
-zstyle ':completion:*' menu no
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-zstyle ':fzf-tab:*' fzf-flags --style full --height 40%
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -2 --color=always $realpath'
-# bun completions
-[ -s "$HOME/.config/bun/_bun" ] && source "$HOME/.config/bun/_bun"
-
-# Plugins
-zinit ice depth=1
-zinit light Aloxaf/fzf-tab
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit cdreplay -q
-
-# Starship
-zinit ice as"command" from"gh-r" \
-          atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
-          atpull"%atclone" src"init.zsh"
-zinit light starship/starship
+# Zoxide
+eval "$(zoxide init zsh)"
 
 # History
 HISTFILE=~/.shell_zsh_history
@@ -41,8 +14,8 @@ setopt HIST_FIND_NO_DUPS HIST_IGNORE_DUPS HIST_VERIFY
 setopt SHARE_HISTORY EXTENDED_HISTORY
 
 # Shell options
-setopt PROMPT_SUBST AUTO_CD CORRECT NO_BEEP GLOB_DOTS
-precmd() { print -n "\033]0;${PWD}\007" }
+# setopt PROMPT_SUBST AUTO_CD CORRECT NO_BEEP GLOB_DOTS
+# precmd() { print -n "\033]0;${PWD}\007" }
 
 # FZF
 source <(fzf --zsh)
@@ -83,9 +56,6 @@ bindkey -M viins '^?' backward-delete-char
 bindkey -M viins '^R' history-incremental-search-backward
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
-
-# Zoxide
-eval "$(zoxide init zsh)"
 
 # Aliases — eza
 alias l='eza --long --tree --level=1 --all --icons --group-directories-last --git-repos --git --no-permissions --no-filesize --no-user --no-time'
